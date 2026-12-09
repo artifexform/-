@@ -4,11 +4,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8f3ed">
 <title>MILANA · LIFE SPACE</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=life-dashboard-header-fix-v119-20261207">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=pb-v15-exact-overview-20261209">
+<link rel="stylesheet" href="pb-addons.css?v=pb-v15-exact-overview-20261209">
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=life-dashboard-header-fix-v119-20261207')
+    navigator.serviceWorker.register('./sw.js?v=pb-v15-exact-overview-20261209')
       .then(registration => registration.update())
       .catch(() => {});
   });
@@ -57,10 +58,8 @@ if ('serviceWorker' in navigator) {
  <div class="header-dialog-actions"><button class="btn primary" type="button" data-close-header-dialog>Закрыть</button></div>
 </dialog>
 <dialog class="header-quick-dialog header-weather-dialog" id="headerWeatherDialog" aria-labelledby="headerWeatherTitle">
- <div class="header-dialog-top"><div><div class="eyebrow">ПОДРОБНЫЙ ПРОГНОЗ</div><h2 id="headerWeatherTitle">Погода во Владивостоке</h2></div><button class="header-dialog-close" type="button" data-close-weather-dialog aria-label="Закрыть">×</button></div>
- <p class="muted small">Подробный прогноз Gismeteo. Если встроенная страница не загрузится, открой прогноз по ссылке ниже.</p>
- <iframe class="header-weather-frame" id="headerWeatherFrame" title="Подробный прогноз погоды Gismeteo во Владивостоке" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
- <div class="header-dialog-actions"><a class="btn primary" href="https://www.gismeteo.ru/weather-vladivostok-4877/" target="_blank" rel="noopener noreferrer">Открыть Gismeteo ↗</a><button class="btn" type="button" data-close-weather-dialog>Закрыть</button></div>
+ <div class="header-dialog-top"><div><div class="eyebrow">ПРОГНОЗ НА 7 ДНЕЙ</div><h2 id="headerWeatherTitle">Погода во Владивостоке</h2></div><button class="header-dialog-close" type="button" data-close-weather-dialog aria-label="Закрыть">×</button></div>
+ <div id="pbWeekForecast" class="pb-wk"></div>
 </dialog>
 <dialog class="header-quick-dialog" id="headerExpenseDialog" aria-labelledby="headerExpenseTitle">
  <form id="headerQuickExpenseForm">
@@ -132,12 +131,12 @@ if ('serviceWorker' in navigator) {
 
  </section>
  <article class="card current-tasks-card" id="currentTasksCard" aria-labelledby="currentTasksTitle">
-  <div class="card-title"><div><div class="eyebrow">МОЙ СПИСОК</div><h3 id="currentTasksTitle">Текущие задачи</h3></div><div class="current-tasks-heading-actions"><span class="small muted" id="currentTasksCount">0</span><button type="button" class="section-add-btn" id="operationalFocusJump" aria-label="Добавить текущую задачу" title="Добавить текущую задачу">＋</button></div></div>
+  <div class="card-title"><div><div class="eyebrow">МОЙ СПИСОК</div><h3 id="currentTasksTitle">Текущие задачи</h3></div><div class="current-tasks-heading-actions"><button type="button" class="section-add-btn" id="operationalFocusJump" aria-label="Добавить текущую задачу" title="Добавить текущую задачу">＋</button></div></div>
   <div id="operationalFociList" class="operational-foci-list current-tasks-list"></div>
  </article>
  <article class="card dashboard-shopping-summary">
-  <div class="card-title shopping-list-card-title"><div class="shopping-list-title-copy"><div class="eyebrow">ПОКУПКИ</div><h3>Список покупок</h3><span class="small muted" id="shoppingListSummary">Покупки</span></div><div class="shopping-list-heading-actions"><button type="button" class="shopping-list-copy-btn" id="shoppingListCopy" aria-label="Скопировать список покупок" title="Скопировать список покупок"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg></button></div></div>
-  <form class="shopping-list-form is-collapsed" id="shoppingListForm"><input id="shoppingListName" maxlength="120" placeholder="Что купить?" aria-label="Название покупки" required disabled><input id="shoppingListPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Цена ₽" aria-label="Цена покупки" disabled><button type="submit" aria-label="Добавить покупку" title="Добавить">＋</button></form>
+  <div class="card-title shopping-list-card-title"><div class="shopping-list-title-copy"><div class="eyebrow">ПОКУПКИ</div><h3>Список покупок</h3><span class="small muted" id="shoppingListSummary">Покупки</span></div><div class="shopping-list-heading-actions"><button type="button" class="section-add-btn" id="shoppingListAddToggle" aria-label="Добавить покупку" title="Добавить покупку" aria-expanded="false">＋</button><button type="button" class="shopping-list-copy-btn" id="shoppingListCopy" aria-label="Скопировать список покупок" title="Скопировать список покупок"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg></button></div></div>
+  <form class="shopping-list-form is-collapsed" id="shoppingListForm"><input id="shoppingListName" maxlength="120" placeholder="Что купить?" aria-label="Название покупки" required disabled><input id="shoppingListPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Цена ₽" aria-label="Цена покупки" disabled><button type="submit" aria-label="Сохранить покупку" title="Сохранить">Добавить</button></form>
   <div class="shopping-list-items" id="shoppingListItems" aria-live="polite"></div>
   <p class="shopping-list-note">Отметь купленное — откроется запись расхода</p>
  </article>
@@ -149,10 +148,24 @@ if ('serviceWorker' in navigator) {
   <div id="dailyContextAstroContent" class="daily-context-astro-content" aria-live="polite"></div>
  </section>
 </dialog>
+ <div class="overview-goals-wheel-grid" aria-label="Колесо жизни и глобальные цели">
+  <div class="overview-goals-pair">
+ <section class="card overview-wheel-card" aria-labelledby="overviewWheelTitle">
+  <div class="card-title"><div><div class="eyebrow">БАЛАНС ЖИЗНИ</div><h3 id="overviewWheelTitle">Колесо жизни</h3></div><button class="btn" type="button" data-goto="map">Сферы ↗</button></div>
+  <div class="overview-wheel-content">
+   <div class="overview-wheel-visual"><svg id="overviewLifeWheel" viewBox="0 0 560 560" role="img" aria-label="Колесо оценок восьми сфер жизни"></svg></div>
+   <div class="overview-wheel-side">
+    <div class="overview-wheel-score"><span>Средняя оценка по сферам</span><b id="overviewWheelAverage">—</b></div>
+    <div id="overviewWheelSliders" class="overview-wheel-sliders" aria-label="Оценки жизненных сфер"></div>
+    <div id="overviewWheelDetails" class="overview-wheel-details"></div>
+   </div>
+  </div>
+ </section>
  <section class="card overview-week-card global-goals-card" aria-labelledby="overviewWeekTitle">
   <div class="card-title"><div><div class="eyebrow">ПЛАНИРОВАНИЕ</div><h3 id="overviewWeekTitle">Глобальные цели</h3></div><button type="button" class="section-add-btn" id="globalGoalsAddTask" aria-label="Добавить глобальную цель" title="Добавить глобальную цель">＋</button></div>
   <div id="overviewWeekList" class="overview-week-list global-goals-list" aria-live="polite"></div>
  </section>
+</div>
  <section class="dashboard-summary-grid" aria-label="Краткая сводка">
  <article class="card dashboard-finance-summary">
   <div class="card-title"><div><div class="eyebrow">ДЕНЬГИ</div><h3>Финансы</h3></div><button class="btn" type="button" data-goto="finance">Подробнее ↗</button></div>
@@ -599,5 +612,10 @@ if ('serviceWorker' in navigator) {
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="app.js?v=life-dashboard-mobile-layout-v102-20261207" defer></script>
+<script src="cloud-sync.js?v=pb-v15-exact-overview-20261209" defer></script>
+<script src="app.js?v=pb-v15-exact-overview-20261209" defer></script>
+<script src="finance-data.js?v=pb-v15-exact-overview-20261209" defer></script>
+<script src="finance-table.js?v=pb-v15-exact-overview-20261209" defer></script>
+<script src="weather-week.js?v=pb-v15-exact-overview-20261209" defer></script>
+<script src="overview-layout-fix.js?v=pb-v15-exact-overview-20261209" defer></script>
 </body></html>
